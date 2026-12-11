@@ -74,7 +74,7 @@ public class Main {
 				    int searchId = sc.nextInt();
 				    sc.nextLine();
 
-				    boolean found = false;
+				    boolean toyFound = false;
 
 				    for (int i = 0; i < toys.size(); i++) {
 				        if (toys.get(i).getId() == searchId) {
@@ -83,7 +83,7 @@ public class Main {
 				            break;
 				        }
 				    }
-				    if (!found) {
+				    if (!toyFound) {
 				        System.out.println("Toy not found.");
 				    }
 				    break;
