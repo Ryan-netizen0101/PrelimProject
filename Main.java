@@ -63,9 +63,30 @@ public class Main {
 					}
 					break;
 				case 4:
+					  System.out.println("\n==== Display Toys ====");
+
+					    for (int i = 0; i < toys.size(); i++) {
+					        toys.get(i).toyDisplay();
+					    }
 					break;
 				case 5:
-					break;
+					System.out.print("Enter Toy ID to search: ");
+				    int searchId = sc.nextInt();
+				    sc.nextLine();
+
+				    boolean found = false;
+
+				    for (int i = 0; i < toys.size(); i++) {
+				        if (toys.get(i).getId() == searchId) {
+				            toys.get(i).toyDisplay();
+				            found = true;
+				            break;
+				        }
+				    }
+				    if (!found) {
+				        System.out.println("Toy not found.");
+				    }
+				    break;
 				case 6:
 					System.out.println("Exiting...");
 					break;
@@ -74,8 +95,6 @@ public class Main {
 					break;
 			}
 			
-		} while (choice != 0);
-
+		} while (choice != 6);
 	}
-
 }
