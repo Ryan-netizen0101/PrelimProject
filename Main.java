@@ -25,7 +25,70 @@ public class Main {
 
 			switch(choice){
 				case 1:
-					break;
+			    System.out.println("\n---- ADD TOY ----");
+
+			    int id;
+			    boolean unique;
+
+			    do {
+			        System.out.print("Enter Unique ID: ");
+			        id = sc.nextInt();
+			        sc.nextLine();
+			        unique = true;
+
+			        for (int i = 0; i < toys.size(); i++) {
+			            if (toys.get(i).getId() == id) {
+			                System.out.println("ID already exists. Try again.");
+			                unique = false;
+			                break;
+			            }
+			        }
+			    } while (!unique);
+
+			    System.out.print("Enter Name: ");
+			    String name = sc.nextLine();
+
+			    String condition;
+			    do {
+			        System.out.print("Enter Condition (New, Used, Refurbished): ");
+			        condition = sc.nextLine();
+
+			        if (!condition.equalsIgnoreCase("New") &&
+			            !condition.equalsIgnoreCase("Used") &&
+			            !condition.equalsIgnoreCase("Refurbished")) {
+			            System.out.println("Invalid condition. Try again.");
+			        }
+			    } while (!condition.equalsIgnoreCase("New") &&
+			             !condition.equalsIgnoreCase("Used") &&
+			             !condition.equalsIgnoreCase("Refurbished"));
+
+			    System.out.print("Enter Manufacturer: ");
+			    String manufacturer = sc.nextLine();
+
+			    System.out.print("Enter Size (e.g. 10x10x5 cm): ");
+			    String size = sc.nextLine();
+
+			    System.out.print("Battery Operated? (yes/no): ");
+			    boolean battery = sc.nextLine().equalsIgnoreCase("yes");
+
+			    System.out.print("Has Sound Features? (yes/no): ");
+			    boolean sound = sc.nextLine().equalsIgnoreCase("yes");
+
+			    System.out.print("Has Voice Recognition? (yes/no): ");
+			    boolean voice = sc.nextLine().equalsIgnoreCase("yes");
+
+			    System.out.print("Has Touch Sensitivity? (yes/no): ");
+			    boolean touch = sc.nextLine().equalsIgnoreCase("yes");
+
+			    Toy newToy = new Toy(id, name, condition, manufacturer, size, 0);
+			    newToy.setBatteryOperated(battery);
+			    newToy.setSoundFeatures(sound);
+			    newToy.setVoiceRecognition(voice);
+			    newToy.setTouchSensitivity(touch);
+
+			    toys.add(newToy);
+			    System.out.println("Toy added successfully!");
+			    break;
 				case 2:
 					// Remove a toy by ID
 					System.out.print("Enter unique ID to remove: ");
@@ -63,11 +126,7 @@ public class Main {
 					}
 					break;
 				case 4:
-					  System.out.println("\n==== Display Toys ====");
-
-					    for (int i = 0; i < toys.size(); i++) {
-					        toys.get(i).toyDisplay();
-					    }
+					 
 					break;
 				case 5:
 					System.out.print("Enter Toy ID to search: ");
