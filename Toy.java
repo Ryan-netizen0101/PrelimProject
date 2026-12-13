@@ -23,21 +23,48 @@ public class Toy {
     }
 
     // Getters
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public String getCondition() { return condition; }
-    public String getManufacturer() { return manufacturer; }
-    public String getSize() { return size; }
-    public double getWeight() { return weight; }
-    public boolean getSoundFeatures() { return soundFeatures; }
-    public boolean getBatteryOperated() { return batteryOperated; }
-    public boolean getVoiceRecognition() { return voiceRecognition; }
-    public boolean getTouchSensitivity() { return touchSensitivity; }
+    public int getId() { 
+        return id; 
+    }
+    public String getName() { 
+        return name; 
+    }
+    public String getCondition() { 
+        return condition; 
+    }
+    public String getManufacturer() { 
+        return manufacturer; 
+    }
+    public String getSize() { 
+        return size; 
+    }
+    public double getWeight() { 
+        return weight; 
+    }
+    public boolean getSoundFeatures() { 
+        return soundFeatures; 
+    }
+    public boolean getBatteryOperated() { 
+        return batteryOperated; 
+    }
+    public boolean getVoiceRecognition() { 
+        return voiceRecognition; 
+    }
+    public boolean getTouchSensitivity() { 
+        return touchSensitivity; 
+    }
 
     // Setters
-    public void setSoundFeatures(boolean soundFeatures) { this.soundFeatures = soundFeatures; }
-    public void setBatteryOperated(boolean batteryOperated) { this.batteryOperated = batteryOperated; }
-    public void setVoiceRecognition(boolean voiceRecognition) { this.voiceRecognition = voiceRecognition; }
-    public void setTouchSensitivity(boolean touchSensitivity) { this.touchSensitivity = touchSensitivity; }
-
+    public void setSoundFeatures(boolean soundFeatures) { 
+        this.soundFeatures = soundFeatures; 
+    }
+    public void setBatteryOperated(boolean batteryOperated) { 
+        this.batteryOperated = batteryOperated; 
+    }
+    public void setVoiceRecognition(boolean voiceRecognition) { 
+        this.voiceRecognition = voiceRecognition; 
+    }
+    public void setTouchSensitivity(boolean touchSensitivity) { 
+        this.touchSensitivity = touchSensitivity; 
+    }
 }
