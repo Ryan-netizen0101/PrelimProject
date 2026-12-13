@@ -80,12 +80,9 @@ public class Main {
 			    System.out.print("Has Touch Sensitivity? (yes/no): ");
 			    boolean touch = sc.nextLine().equalsIgnoreCase("yes");
 
-			    Toy newToy = new Toy(id, name, condition, manufacturer, size, 0);
-			    newToy.setBatteryOperated(battery);
-			    newToy.setSoundFeatures(sound);
-			    newToy.setVoiceRecognition(voice);
-			    newToy.setTouchSensitivity(touch);
-
+			    Toy newToy = new Toy(id, name, condition, manufacturer, size, 0,
+				    sound, battery, voice, touch);
+					
 			    toys.add(newToy);
 			    System.out.println("Toy added successfully!");
 			    break;
@@ -125,9 +122,46 @@ public class Main {
 						System.out.println("Toy not found.");
 					}
 					break;
-				case 4:
-					 
+				case 4: //display toys with filter
+				System.out.println("\n---- DISPLAY TOYS WITH FILTER ----");
+				System.out.println("1. New");
+				System.out.println("2. Used");
+				System.out.println("3. Refurbished");
+				System.out.print("Enter your choice: ");
+				
+
+				int filterChoice = sc.nextInt();
+				sc.nextLine();
+
+				String filterCondition = "";
+
+				if (filterChoice == 1) {
+					filterCondition = "New";
+				} else if (filterChoice == 2) {
+					filterCondition = "Used";
+				} else if (filterChoice == 3) {
+					filterCondition = "Refurbished";
+				} else {
+					System.out.println("Invalid choice. Please try again.");
 					break;
+				}
+
+				boolean conditionFound = false;
+
+				System.out.println("\n---- " + filterCondition.toUpperCase() + " TOYS ----");
+
+				for (int i = 0; i < toys.size(); i++) {
+					if (toys.get(i).getCondition().equalsIgnoreCase(filterCondition)) {
+						toys.get(i).toyDisplay();
+						conditionFound = true;
+					}
+				}
+
+				if (!conditionFound) {
+					System.out.println("No toys found with this condition.");
+				}
+
+				break;
 				case 5:
 					System.out.print("Enter Toy ID to search: ");
 				    int searchId = sc.nextInt();
