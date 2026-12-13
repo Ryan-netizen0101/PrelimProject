@@ -13,14 +13,18 @@ public class Toy {
 		private boolean isTouchSensitivity = false;
 		
 		//Constructor "to create new toys" to add to the collection
-		public Toy(int Id,String Name,String Condition,String Manufacturer,String Size,double Weight) {
-			this.Id = Id;
-			this.Name = Name;
-			this.Condition = Condition;
-			this.Manufacturer = Manufacturer;
-			this.Size = Size;
-			this.Weight = Weight;
-		}
+		public Toy(int Id, String Name, String Condition, String Manufacturer, String Size, double Weight,
+                    boolean sound, boolean battery, boolean voice, boolean touch) {
+   		 this.Id = Id;
+		 this.Name = Name;
+		 this.Condition = Condition;
+		 this.Manufacturer = Manufacturer;
+		 this.Size = Size;
+		 this.Weight = Weight;
+	     this.isSoundFeatures = sound;
+	     this.isBatteryOperated = battery;
+	     this.isVoiceRecognition = voice;
+	     this.isTouchSensitivity = touch;
 		
 		public int getId() {
 			return Id;
