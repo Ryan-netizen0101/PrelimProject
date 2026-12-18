@@ -13,9 +13,9 @@ public class Main {
 		
 		do {
 			System.out.println("\n========== MENU ==========");
-			System.out.println("1. Add");
-			System.out.println("2. Remove");
-			System.out.println("3. Search");
+			System.out.println("1. Add a Toy");
+			System.out.println("2. Remove a Toy");
+			System.out.println("3. Search for A Toy");
 			System.out.println("4. Display (with filter)");
 			System.out.println("5. Search and Display (Interactive Features)");
 			System.out.println("6. Exit");
@@ -80,8 +80,7 @@ public class Main {
 			    System.out.print("Has Touch Sensitivity? (yes/no): ");
 			    boolean touch = sc.nextLine().equalsIgnoreCase("yes");
 
-			    Toy newToy = new Toy(id, name, condition, manufacturer, size, 0,
-				    sound, battery, voice, touch);
+			    Toy newToy = new Toy(id, name, condition, manufacturer, size, 0, sound, battery, voice, touch);
 					
 			    toys.add(newToy);
 			    System.out.println("Toy added successfully!");
@@ -172,7 +171,7 @@ public class Main {
 				    for (int i = 0; i < toys.size(); i++) {
 				        if (toys.get(i).getId() == searchId) {
 				            toys.get(i).toyDisplay();
-				            found = true;
+				            toyFound = true;;
 				            break;
 				        }
 				    }
