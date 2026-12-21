@@ -365,6 +365,9 @@ public class Main {
 				case 6:
 					System.out.println("Successfully exited the program.");
 					break;
+					default:
+					System.out.println("Invalid choice. Please try again.");
+					break;
 			}
 			
 		} while (choice != 6);
