@@ -68,6 +68,10 @@ public class Main {
 			    System.out.print("Enter Size (e.g. 10x10x5 cm): ");
 			    String size = sc.nextLine();
 
+			    System.out.print("Enter Weight (grams): ");
+			    double weight = sc.nextDouble();
+			    sc.nextLine();
+
 			    System.out.print("Battery Operated? (yes/no): ");
 			    boolean battery = sc.nextLine().equalsIgnoreCase("yes");
 
@@ -80,7 +84,7 @@ public class Main {
 			    System.out.print("Has Touch Sensitivity? (yes/no): ");
 			    boolean touch = sc.nextLine().equalsIgnoreCase("yes");
 
-			    Toy newToy = new Toy(id, name, condition, manufacturer, size, 0, sound, battery, voice, touch);
+			    Toy newToy = new Toy(id, name, condition, manufacturer, size, weight, sound, battery, voice, touch);
 					
 			    toys.add(newToy);
 			    System.out.println("Toy added successfully!");
@@ -126,6 +130,7 @@ public class Main {
 				System.out.println("1. New");
 				System.out.println("2. Used");
 				System.out.println("3. Refurbished");
+				System.out.println("4. All");
 				System.out.print("Enter your choice: ");
 				
 
@@ -140,6 +145,8 @@ public class Main {
 					filterCondition = "Used";
 				} else if (filterChoice == 3) {
 					filterCondition = "Refurbished";
+				} else if (filterChoice == 4) {
+					filterCondition = "All";
 				} else {
 					System.out.println("Invalid choice. Please try again.");
 					break;
@@ -150,7 +157,8 @@ public class Main {
 				System.out.println("\n---- " + filterCondition.toUpperCase() + " TOYS ----");
 
 				for (int i = 0; i < toys.size(); i++) {
-					if (toys.get(i).getCondition().equalsIgnoreCase(filterCondition)) {
+					if (filterCondition.equals("All") ||
+						toys.get(i).getCondition().equalsIgnoreCase(filterCondition)) {
 						toys.get(i).toyDisplay();
 						conditionFound = true;
 					}
@@ -162,6 +170,38 @@ public class Main {
 
 				break;
 				case 5:
+					System.out.println("1. Search by ID");
+					System.out.println("2. Search by Interactive Feature");
+					System.out.print("Enter your choice: ");
+					int searchType = sc.nextInt();
+					sc.nextLine();
+
+					if (searchType == 2) {
+						System.out.println("1. Voice Recognition");
+						System.out.println("2. Touch Sensitivity");
+						System.out.print("Enter your choice: ");
+						int featureChoice = sc.nextInt();
+						sc.nextLine();
+
+						boolean featureFound = false;
+						for (int i = 0; i < toys.size(); i++) {
+							boolean hasFeature;
+							if (featureChoice == 1) {
+								hasFeature = toys.get(i).getVoiceRecognition();
+							} else {
+								hasFeature = toys.get(i).getTouchSensitivity();
+							}
+							if (hasFeature) {
+								toys.get(i).toyDisplay();
+								featureFound = true;
+							}
+						}
+						if (!featureFound) {
+							System.out.println("No toys found with this feature.");
+						}
+						break;
+					}
+
 					System.out.print("Enter Toy ID to search: ");
 				    int searchId = sc.nextInt();
 				    sc.nextLine();
