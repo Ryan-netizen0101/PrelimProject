@@ -363,15 +363,6 @@ public class Main {
 				    }
 				    break;
 				case 6:
-					System.out.println("Exiting...");
-					try {
-						Thread.sleep(2000);
-					} catch (InterruptedException e) {
-						Thread.currentThread().interrupt();
-					}
-					System.out.println("Successfully exited the program.");
-					break;
-				default:
 					System.out.println("Invalid choice. Please try again.");
 					break;
 			}
