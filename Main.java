@@ -363,7 +363,7 @@ public class Main {
 				    }
 				    break;
 				case 6:
-					System.out.println("Invalid choice. Please try again.");
+					System.out.println("Successfully exited the program.");
 					break;
 			}
 			
