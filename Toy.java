@@ -12,7 +12,7 @@ public class Toy {
     private boolean voiceRecognition;
     private boolean touchSensitivity;
 
-    // Constructor used by Main: new Toy(id, name, condition, manufacturer, size, weight)
+    // Constructor used by Main: new Toy(id, name, condition, manufacturer, size, weight, soundFeatures, batteryOperated, voiceRecognition, touchSensitivity)
     public Toy(int id, String name, String condition, String manufacturer, String size,
             double weight, boolean soundFeatures, boolean batteryOperated,
             boolean voiceRecognition, boolean touchSensitivity) {
@@ -80,7 +80,7 @@ public class Toy {
         System.out.println("Condition: " + condition);
         System.out.println("Manufacturer: " + manufacturer);
         System.out.println("Size: " + size);
-        System.out.println("Weight: " + weight);
+        System.out.println("Weight: " + weight + " g");
         System.out.println("Battery Operated: " + (batteryOperated ? "Yes" : "No"));
         System.out.println("Sound Features: " + (soundFeatures ? "Yes" : "No"));
         System.out.println("Voice Recognition: " + (voiceRecognition ? "Yes" : "No"));
