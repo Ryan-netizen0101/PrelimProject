@@ -220,7 +220,7 @@ public class Main {
 				    }
 				    break;
 				case 6:
-					System.out.println("Exiting...");
+					    System.out.println("Successfully exited the program.");
 					break;
 				default:
 					System.out.println("Invalid choice. Please try again.");
@@ -228,5 +228,6 @@ public class Main {
 			}
 			
 		} while (choice != 6);
+		sc.close();
 	}
 }
